@@ -275,7 +275,7 @@
 <p>We can leverage kAFL’s <a class="reference internal" href="../reference/deployment.html"><span class="std std-doc">Ansible playbook</span></a> to automate this part.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>kAFL
 <span class="c1"># rewrite the Ansible inventory to deploy remotely on a specified server</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;kafl-actions-runner.example.com&#39;</span><span class="w"> </span>&gt;<span class="w"> </span>deploy/inventory
+<span class="nb">echo</span><span class="w"> </span><span class="s1">'kafl-actions-runner.example.com'</span><span class="w"> </span>&gt;<span class="w"> </span>deploy/inventory
 <span class="c1"># only deploy the kernel</span>
 make<span class="w"> </span>deploy<span class="w"> </span>--<span class="w"> </span>--tags<span class="w"> </span>kernel
 </pre></div>

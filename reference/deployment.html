@@ -333,7 +333,7 @@ Docker image</label><div class="sd-tab-content docutils">
 <p>Example:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># toggle Ansible 3rd level verbosity</span>
 make<span class="w"> </span>deploy<span class="w"> </span>--<span class="w"> </span>-vvv
-<span class="c1"># toggle the &#39;kernel&#39; Ansible tag</span>
+<span class="c1"># toggle the 'kernel' Ansible tag</span>
 make<span class="w"> </span>deploy<span class="w"> </span>--<span class="w"> </span>--tags<span class="w"> </span>kernel
 <span class="c1"># skip the hardware_check Ansible tag</span>
 make<span class="w"> </span>deploy<span class="w"> </span>--<span class="w"> </span>--skip-tags<span class="w"> </span>hardare_check
@@ -343,9 +343,9 @@ make<span class="w"> </span>deploy<span class="w"> </span>--<span class="w"> </s
 <p class="admonition-title">Warning</p>
 <p>Since we use a <a class="reference external" href="https://stackoverflow.com/a/14061796/3017219">Makefile hack</a> to convert additional targets as <code class="docutils literal notranslate"><span class="pre">EXTRA_ARGS</span></code>, it’s not possible to use keyword arguments, or pass a quoted string:</p>
 <p>Example:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># doesn&#39;t work</span>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># doesn't work</span>
 make<span class="w"> </span>deploy<span class="w"> </span>--<span class="w"> </span>--extra-vars<span class="w"> </span><span class="nv">ansible_connection</span><span class="o">=</span><span class="nb">local</span>
-make<span class="w"> </span>deploy<span class="w"> </span>--<span class="w"> </span>--extra-vars<span class="w"> </span><span class="s1">&#39;{&quot;ansible_connection&quot;: &quot;local&quot;}&#39;</span>
+make<span class="w"> </span>deploy<span class="w"> </span>--<span class="w"> </span>--extra-vars<span class="w"> </span><span class="s1">'{"ansible_connection": "local"}'</span>
 </pre></div>
 </div>
 </div>

@@ -269,7 +269,7 @@ to run the fuzzer.</p>
 <p>Although Intel Gen-5 (<a class="reference external" href="https://en.wikipedia.org/wiki/Broadwell_(microarchitecture)"><em>Broadwell</em></a>) <a class="reference external" href="https://www.intel.com/content/www/us/en/support/articles/000056730/processors.html">supports <em>Intel PT</em></a>, some addional Intel PT features have been introduced in Gen-6 that are required for kAFL to execute properly.</p>
 </div>
 <p>You can check your CPU’s compatibility with the following command:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">&quot;Intel PT support: &quot;</span><span class="p">;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="k">$(</span>grep<span class="w"> </span>-q<span class="w"> </span><span class="s2">&quot;intel_pt&quot;</span><span class="w"> </span>/proc/cpuinfo<span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;✅&quot;</span><span class="p">;</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;❌&quot;</span><span class="p">;</span><span class="w"> </span><span class="k">fi</span>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"Intel PT support: "</span><span class="p">;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="k">$(</span>grep<span class="w"> </span>-q<span class="w"> </span><span class="s2">"intel_pt"</span><span class="w"> </span>/proc/cpuinfo<span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"✅"</span><span class="p">;</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"❌"</span><span class="p">;</span><span class="w"> </span><span class="k">fi</span>
 </pre></div>
 </div>
 <div class="admonition tip">
@@ -469,9 +469,9 @@ Worker-00 Launching virtual machine...
         -m 256
         -fast_vm_reload path=/dev/shm/kafl_mtarral/snapshot/,load=off
 [QEMU-NYX] Max Dirty Ring Size -&gt; 1048576 (Entries: 65536)
-qemu-system-x86_64: warning: host doesn&#39;t support requested feature: CPUID.01H:ECX.pcid [bit 17]
-qemu-system-x86_64: warning: host doesn&#39;t support requested feature: CPUID.07H:EBX.hle [bit 4]
-qemu-system-x86_64: warning: host doesn&#39;t support requested feature: CPUID.07H:EBX.rtm [bit 11]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID.01H:ECX.pcid [bit 17]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID.07H:EBX.hle [bit 4]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID.07H:EBX.rtm [bit 11]
 [QEMU-NYX] Dirty ring mmap region located at 0x767b25d00000
 [QEMU-NYX] Warning: Invalid sharedir...
 [QEMU-NYX] Booting VM to start fuzzing...

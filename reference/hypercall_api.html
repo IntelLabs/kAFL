@@ -434,7 +434,7 @@ Windows</label><div class="sd-tab-content docutils">
 <div class="code-block-caption"><span class="caption-text">Example</span><a class="headerlink" href="#id7" title="Link to this code">#</a></div>
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="n">host_config_t</span><span class="w"> </span><span class="n">host_config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
 <span class="n">kAFL_hypercall</span><span class="p">(</span><span class="n">HYPERCALL_KAFL_GET_HOST_CONFIG</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">uintptr_t</span><span class="p">)</span><span class="o">&amp;</span><span class="n">host_config</span><span class="p">);</span>
-<span class="n">hprintf</span><span class="p">(</span><span class="s">&quot;[host_config] payload size = %dKB</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">host_config</span><span class="p">.</span><span class="n">payload_buffer_size</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1024</span><span class="p">);</span>
+<span class="n">hprintf</span><span class="p">(</span><span class="s">"[host_config] payload size = %dKB</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">host_config</span><span class="p">.</span><span class="n">payload_buffer_size</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1024</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
@@ -537,8 +537,8 @@ QEMU will overwrite the code at this address to perform <code class="docutils li
 that the events are detected and fuzz inputs can be logged on the host side.</p>
 <div class="literal-block-wrapper docutils container" id="id12">
 <div class="code-block-caption"><span class="caption-text">Example</span><a class="headerlink" href="#id12" title="Link to this code">#</a></div>
-<div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="n">panic_kebugcheck</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">resolve_KeBugCheck</span><span class="p">(</span><span class="s">&quot;KeBugCheck&quot;</span><span class="p">);</span>
-<span class="n">panic_kebugcheck2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">resolve_KeBugCheck</span><span class="p">(</span><span class="s">&quot;KeBugCheckEx&quot;</span><span class="p">);</span>
+<div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="n">panic_kebugcheck</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">resolve_KeBugCheck</span><span class="p">(</span><span class="s">"KeBugCheck"</span><span class="p">);</span>
+<span class="n">panic_kebugcheck2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">resolve_KeBugCheck</span><span class="p">(</span><span class="s">"KeBugCheckEx"</span><span class="p">);</span>
 <span class="n">kAFL_hypercall</span><span class="p">(</span><span class="n">HYPERCALL_KAFL_SUBMIT_PANIC</span><span class="p">,</span><span class="w"> </span><span class="n">panic_kebugcheck</span><span class="p">);</span>
 <span class="n">kAFL_hypercall</span><span class="p">(</span><span class="n">HYPERCALL_KAFL_SUBMIT_PANIC</span><span class="p">,</span><span class="w"> </span><span class="n">panic_kebugcheck2</span><span class="p">);</span>
 </pre></div>
@@ -563,8 +563,8 @@ See <a class="reference external" href="https://github.com/IntelLabs/kafl.qemu/b
 <span class="cm"> * f4                      hlt</span>
 <span class="cm"> */</span>
 <span class="cp">#define PANIC_PAYLOAD_64                                                           \</span>
-<span class="cp">    &quot;\xFA\x48\xC7\xC0\x1F\x00\x00\x00\x48\xC7\xC3\x08\x00\x00\x00\x48\xC7\xC1\x00&quot; \</span>
-<span class="cp">    &quot;\x00\x00\x00\x0F\x01\xC1\xF4&quot;</span>
+<span class="cp">    "\xFA\x48\xC7\xC0\x1F\x00\x00\x00\x48\xC7\xC3\x08\x00\x00\x00\x48\xC7\xC1\x00" \</span>
+<span class="cp">    "\x00\x00\x00\x0F\x01\xC1\xF4"</span>
 </pre></div>
 </div>
 </div>
@@ -579,7 +579,7 @@ See <a class="reference external" href="https://github.com/IntelLabs/kafl.qemu/b
 <p>Very useful for general logging/debug, forwarding sanitizer reports and exception stack dumps.</p>
 <div class="literal-block-wrapper docutils container" id="id14">
 <div class="code-block-caption"><span class="caption-text">Example</span><a class="headerlink" href="#id14" title="Link to this code">#</a></div>
-<div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="n">kAFL_hypercall</span><span class="p">(</span><span class="n">HYPERCALL_KAFL_PRINTF</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;kAFL fuzzer initialized.&quot;</span><span class="p">);</span>
+<div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="n">kAFL_hypercall</span><span class="p">(</span><span class="n">HYPERCALL_KAFL_PRINTF</span><span class="p">,</span><span class="w"> </span><span class="s">"kAFL fuzzer initialized."</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
@@ -639,7 +639,7 @@ for PT tracing. Useful to limit trace to a specific task/context.</p>
 <h3><code class="docutils literal notranslate"><span class="pre">USER_ABORT</span></code><a class="headerlink" href="#user-abort" title="Link to this heading">#</a></h3>
 <p>Signals a fatal error to QEMU.</p>
 <p>Mainly useful as a kind of <code class="docutils literal notranslate"><span class="pre">assert()</span></code> from harness perspective (since we auto-resume on regular crash/hang).</p>
-<div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="n">kAFL_hypercall</span><span class="p">(</span><span class="n">HYPERCALL_KAFL_USER_ABORT</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Host payload size too large!&quot;</span><span class="p">);</span>
+<div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="n">kAFL_hypercall</span><span class="p">(</span><span class="n">HYPERCALL_KAFL_USER_ABORT</span><span class="p">,</span><span class="w"> </span><span class="s">"Host payload size too large!"</span><span class="p">);</span>
 </pre></div>
 </div>
 </section>
@@ -673,9 +673,9 @@ for PT tracing. Useful to limit trace to a specific task/context.</p>
 <span class="n">kAFL_ranges</span><span class="w"> </span><span class="n">ranges</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
 <span class="n">kAFL_hypercall</span><span class="p">(</span><span class="n">HYPERCALL_KAFL_USER_RANGE_ADVISE</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">uint64_t</span><span class="p">)</span><span class="o">&amp;</span><span class="n">ranges</span><span class="p">);</span>
 <span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">INTEL_PT_MAX_RANGES</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;IP filter index: %&quot;</span><span class="w"> </span><span class="n">PRId64</span><span class="w"> </span><span class="s">&quot;</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">ranges</span><span class="p">.</span><span class="n">ip</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
-<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;IP range size: %&quot;</span><span class="w"> </span><span class="n">PRIx64</span><span class="w"> </span><span class="s">&quot;</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">ranges</span><span class="p">.</span><span class="n">size</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span><span class="w"> </span><span class="c1">// high - low</span>
-<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;IP range enabled: %&quot;</span><span class="w"> </span><span class="n">PRId8</span><span class="w"> </span><span class="s">&quot;</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">ranges</span><span class="p">.</span><span class="n">enabled</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"IP filter index: %"</span><span class="w"> </span><span class="n">PRId64</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">ranges</span><span class="p">.</span><span class="n">ip</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"IP range size: %"</span><span class="w"> </span><span class="n">PRIx64</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">ranges</span><span class="p">.</span><span class="n">size</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span><span class="w"> </span><span class="c1">// high - low</span>
+<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"IP range enabled: %"</span><span class="w"> </span><span class="n">PRId8</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">ranges</span><span class="p">.</span><span class="n">enabled</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -694,18 +694,18 @@ the data from correspondingly named files in the <code class="docutils literal n
 <p>Assuming a file exists</p>
 <div class="literal-block-wrapper docutils container" id="id19">
 <div class="code-block-caption"><span class="caption-text">Host sharedir content</span><a class="headerlink" href="#id19" title="Link to this code">#</a></div>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Hello kAFL !&quot;</span><span class="w"> </span>&gt;<span class="w"> </span>sharedir/example.txt
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Hello kAFL !"</span><span class="w"> </span>&gt;<span class="w"> </span>sharedir/example.txt
 </pre></div>
 </div>
 </div>
 <div class="literal-block-wrapper docutils container" id="id20">
 <div class="code-block-caption"><span class="caption-text">Example</span><a class="headerlink" href="#id20" title="Link to this code">#</a></div>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#define SHAREDIR_FILENAME &quot;example.txt&quot;</span>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#define SHAREDIR_FILENAME "example.txt"</span>
 
 uint8_t<span class="w"> </span>buffer<span class="o">[</span>0x1000<span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span><span class="m">0</span><span class="o">}</span><span class="p">;</span>
 strncpy<span class="o">(</span>buffer,<span class="w"> </span>SHAREDIR_FILENAME,<span class="w"> </span>strlen<span class="o">(</span>SHAREDIR_FILENAME<span class="o">)</span><span class="w"> </span>-<span class="w"> </span><span class="m">1</span><span class="o">)</span><span class="p">;</span>
 kAFL_hypercall<span class="o">(</span>HYPERCALL_KAFL_REQ_STREAM_DATA,<span class="w"> </span><span class="o">(</span>uint64_t<span class="o">)</span>buffer<span class="o">)</span><span class="p">;</span>
-printf<span class="o">(</span><span class="s2">&quot;%s\n&quot;</span>,<span class="w"> </span>buffer<span class="o">)</span><span class="p">;</span><span class="w"> </span>//<span class="w"> </span>prints<span class="w"> </span><span class="s2">&quot;Hello kAFL !&quot;</span>
+printf<span class="o">(</span><span class="s2">"%s\n"</span>,<span class="w"> </span>buffer<span class="o">)</span><span class="p">;</span><span class="w"> </span>//<span class="w"> </span>prints<span class="w"> </span><span class="s2">"Hello kAFL !"</span>
 </pre></div>
 </div>
 </div>
@@ -727,10 +727,10 @@ printf<span class="o">(</span><span class="s2">&quot;%s\n&quot;</span>,<span cla
 </div>
 <div class="literal-block-wrapper docutils container" id="id22">
 <div class="code-block-caption"><span class="caption-text">Example</span><a class="headerlink" href="#id22" title="Link to this code">#</a></div>
-<div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="kt">FILE</span><span class="o">*</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fopen</span><span class="p">(</span><span class="s">&quot;/proc/kallsyms&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;rb&quot;</span><span class="p">);</span>
+<div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="kt">FILE</span><span class="o">*</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fopen</span><span class="p">(</span><span class="s">"/proc/kallsyms"</span><span class="p">,</span><span class="w"> </span><span class="s">"rb"</span><span class="p">);</span>
 <span class="kt">char</span><span class="w"> </span><span class="n">buffer</span><span class="p">[</span><span class="mi">4096</span><span class="p">];</span>
 <span class="n">fread</span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">4095</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">);</span>
-<span class="n">buffer</span><span class="p">[</span><span class="mi">4095</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">&#39;\0&#39;</span><span class="p">;</span>
+<span class="n">buffer</span><span class="p">[</span><span class="mi">4095</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'\0'</span><span class="p">;</span>
 <span class="n">kafl_dump_file_t</span><span class="w"> </span><span class="n">dump_file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="p">.</span><span class="n">file_name_str_ptr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span>
 <span class="w">  </span><span class="p">.</span><span class="n">data_ptr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buffer</span><span class="p">,</span>
@@ -838,7 +838,7 @@ for convenience.</p>
 <p>Convenience function to abort execution.</p>
 <div class="literal-block-wrapper docutils container" id="id28">
 <div class="code-block-caption"><span class="caption-text">Example</span><a class="headerlink" href="#id28" title="Link to this code">#</a></div>
-<div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="n">habort</span><span class="p">(</span><span class="s">&quot;Host payload size too large!&quot;</span><span class="p">);</span>
+<div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="n">habort</span><span class="p">(</span><span class="s">"Host payload size too large!"</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
@@ -854,7 +854,7 @@ for convenience.</p>
 <p>This function is the equivalent of <a class="reference external" href="https://cplusplus.com/reference/cstdio/printf/"><code class="docutils literal notranslate"><span class="pre">printf</span></code></a>, accepting with variadic arguments, but using the <a class="reference internal" href="#printf"><code class="docutils literal notranslate"><span class="pre">KAFL_HYPERCALL_PRINTF</span></code></a> as printing backend.</p>
 <div class="literal-block-wrapper docutils container" id="id30">
 <div class="code-block-caption"><span class="caption-text">Example</span><a class="headerlink" href="#id30" title="Link to this code">#</a></div>
-<div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="n">hprintf</span><span class="p">(</span><span class="s">&quot;kAFL: Address of payload buffer %lp...</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">payload_buffer</span><span class="p">);</span>
+<div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="n">hprintf</span><span class="p">(</span><span class="s">"kAFL: Address of payload buffer %lp...</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">payload_buffer</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>

@@ -890,38 +890,38 @@ works for non-deterministic targets.</p>
 <p>First kAFL will dump the list of loaded configuration files.
 Check the <a class="reference internal" href="#configuration-sources-and-precedence">load order</a></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Loaded</span> <span class="n">configuration</span> <span class="n">files</span><span class="p">:</span>
-<span class="p">[</span><span class="s1">&#39;/home/mtarral/kAFL/kafl/fuzzer/kafl_fuzzer/common/config/default_settings.yaml&#39;</span><span class="p">,</span>
- <span class="s1">&#39;/home/mtarral/kAFL/kafl/examples/linux-kernel/./kafl_config.yaml&#39;</span><span class="p">]</span>
+<span class="p">[</span><span class="s1">'/home/mtarral/kAFL/kafl/fuzzer/kafl_fuzzer/common/config/default_settings.yaml'</span><span class="p">,</span>
+ <span class="s1">'/home/mtarral/kAFL/kafl/examples/linux-kernel/./kafl_config.yaml'</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>Then the command-line configuration as parser by <a class="reference external" href="https://docs.python.org/3/library/argparse.html">argparse</a></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Command</span> <span class="n">line</span> <span class="n">configuration</span><span class="p">:</span>
-<span class="p">{</span><span class="s1">&#39;abort_exec&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
- <span class="s1">&#39;abort_time&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
- <span class="s1">&#39;afl_arith_max&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
- <span class="s1">&#39;afl_dumb_mode&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">{</span><span class="s1">'abort_exec'</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+ <span class="s1">'abort_time'</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+ <span class="s1">'afl_arith_max'</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+ <span class="s1">'afl_dumb_mode'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
 <span class="o">...</span>
 </pre></div>
 </div>
 <p>Followed by the configuration values extracted from the loaded config files:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Loaded</span> <span class="n">configuration</span> <span class="n">values</span><span class="p">:</span>
-<span class="p">{</span><span class="s1">&#39;env_global&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;CONFIG_FILE&#39;</span><span class="p">:</span> <span class="s1">&#39;./kafl_config.yaml&#39;</span><span class="p">,</span>
-                <span class="s1">&#39;ROOT&#39;</span><span class="p">:</span> <span class="s1">&#39;/home/mtarral/kAFL/kafl&#39;</span><span class="p">,</span>
-                <span class="s1">&#39;WORKDIR&#39;</span><span class="p">:</span> <span class="s1">&#39;/dev/shm/kafl_mtarral&#39;</span><span class="p">,</span>
-                <span class="s1">&#39;WORKSPACE&#39;</span><span class="p">:</span> <span class="s1">&#39;/home/mtarral/kAFL&#39;</span><span class="p">},</span>
- <span class="s1">&#39;yaml&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;AFL_ARITH_MAX&#39;</span><span class="p">:</span> <span class="mi">34</span><span class="p">,</span>
-          <span class="s1">&#39;BITMAP_SIZE&#39;</span><span class="p">:</span> <span class="mi">65536</span><span class="p">,</span>
-          <span class="s1">&#39;CPU_OFFSET&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-          <span class="s1">&#39;DEBUG&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">{</span><span class="s1">'env_global'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'CONFIG_FILE'</span><span class="p">:</span> <span class="s1">'./kafl_config.yaml'</span><span class="p">,</span>
+                <span class="s1">'ROOT'</span><span class="p">:</span> <span class="s1">'/home/mtarral/kAFL/kafl'</span><span class="p">,</span>
+                <span class="s1">'WORKDIR'</span><span class="p">:</span> <span class="s1">'/dev/shm/kafl_mtarral'</span><span class="p">,</span>
+                <span class="s1">'WORKSPACE'</span><span class="p">:</span> <span class="s1">'/home/mtarral/kAFL'</span><span class="p">},</span>
+ <span class="s1">'yaml'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'AFL_ARITH_MAX'</span><span class="p">:</span> <span class="mi">34</span><span class="p">,</span>
+          <span class="s1">'BITMAP_SIZE'</span><span class="p">:</span> <span class="mi">65536</span><span class="p">,</span>
+          <span class="s1">'CPU_OFFSET'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+          <span class="s1">'DEBUG'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
 <span class="o">...</span>
 </pre></div>
 </div>
 <p>As the command line supersedes the configuration files, kAFL will override these values and finally dump the definitive configuration:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Final</span> <span class="n">configuration</span><span class="p">:</span>
-<span class="p">{</span><span class="s1">&#39;ABORT_EXEC&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
- <span class="s1">&#39;ABORT_TIME&#39;</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
- <span class="s1">&#39;AFL_ARITH_MAX&#39;</span><span class="p">:</span> <span class="mi">34</span><span class="p">,</span>
- <span class="s1">&#39;AFL_DUMB_MODE&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">{</span><span class="s1">'ABORT_EXEC'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+ <span class="s1">'ABORT_TIME'</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
+ <span class="s1">'AFL_ARITH_MAX'</span><span class="p">:</span> <span class="mi">34</span><span class="p">,</span>
+ <span class="s1">'AFL_DUMB_MODE'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
 </pre></div>
 </div>
 <div class="admonition note">

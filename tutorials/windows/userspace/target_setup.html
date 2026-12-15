@@ -269,13 +269,13 @@ and setup it to be executed during the boot sequence (by creating a symlink into
 </pre></div>
 </div>
 <p>Expected output:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>make<span class="o">[</span><span class="m">1</span><span class="o">]</span>:<span class="w"> </span>Entering<span class="w"> </span>directory<span class="w"> </span><span class="s1">&#39;/home/user/kafl/kafl/examples/windows_x86_64&#39;</span>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>make<span class="o">[</span><span class="m">1</span><span class="o">]</span>:<span class="w"> </span>Entering<span class="w"> </span>directory<span class="w"> </span><span class="s1">'/home/user/kafl/kafl/examples/windows_x86_64'</span>
 mkdir<span class="w"> </span>-p<span class="w"> </span>bin/<span class="o">{</span>userspace,driver<span class="o">}</span>
 x86_64-w64-mingw32-gcc<span class="w"> </span>src/userspace/selffuzz_test.c<span class="w"> </span>-I<span class="w"> </span>../<span class="w"> </span>-o<span class="w"> </span>bin/userspace/selffuzz_test.exe<span class="w"> </span>-Wall<span class="w"> </span>-mwindows
 x86_64-w64-mingw32-gcc<span class="w"> </span>src/driver/vuln_test.c<span class="w"> </span>-I<span class="w"> </span>../<span class="w"> </span>-o<span class="w"> </span>bin/driver/vuln_test.exe<span class="w"> </span>-Wall<span class="w"> </span>-lntdll<span class="w"> </span>-lpsapi
-vagrant<span class="w"> </span>snapshot<span class="w"> </span>restore<span class="w"> </span><span class="s1">&#39;ready_provision&#39;</span>
-<span class="o">==</span>&gt;<span class="w"> </span>vagrant-kafl-windows:<span class="w"> </span>Restoring<span class="w"> </span>the<span class="w"> </span>snapshot<span class="w"> </span><span class="s1">&#39;ready_provision&#39;</span>...
-<span class="nv">TARGET_HARNESS</span><span class="o">=</span><span class="s1">&#39;userspace&#39;</span><span class="w"> </span>vagrant<span class="w"> </span><span class="nv">provision</span>
+vagrant<span class="w"> </span>snapshot<span class="w"> </span>restore<span class="w"> </span><span class="s1">'ready_provision'</span>
+<span class="o">==</span>&gt;<span class="w"> </span>vagrant-kafl-windows:<span class="w"> </span>Restoring<span class="w"> </span>the<span class="w"> </span>snapshot<span class="w"> </span><span class="s1">'ready_provision'</span>...
+<span class="nv">TARGET_HARNESS</span><span class="o">=</span><span class="s1">'userspace'</span><span class="w"> </span>vagrant<span class="w"> </span><span class="nv">provision</span>
 <span class="o">==</span>&gt;<span class="w"> </span>vagrant-kafl-windows:<span class="w"> </span>Running<span class="w"> </span>provisioner:<span class="w"> </span>host_shell...
 <span class="o">[</span>stdout<span class="o">]</span>
 PLAY<span class="w"> </span><span class="o">[</span>Setup<span class="w"> </span>target<span class="o">]</span><span class="w"> </span>************************************************************
@@ -319,7 +319,7 @@ PLAY<span class="w"> </span>RECAP<span class="w"> </span>***********************
 vagrant<span class="w"> </span><span class="nv">halt</span>
 <span class="o">==</span>&gt;<span class="w"> </span>vagrant-kafl-windows:<span class="w"> </span>Clearing<span class="w"> </span>any<span class="w"> </span>previously<span class="w"> </span><span class="nb">set</span><span class="w"> </span>forwarded<span class="w"> </span>ports...
 <span class="o">==</span>&gt;<span class="w"> </span>vagrant-kafl-windows:<span class="w"> </span>Attempting<span class="w"> </span>graceful<span class="w"> </span>shutdown<span class="w"> </span>of<span class="w"> </span>VM...
-make<span class="o">[</span><span class="m">1</span><span class="o">]</span>:<span class="w"> </span>Leaving<span class="w"> </span>directory<span class="w"> </span><span class="s1">&#39;/home/user/kafl/kafl/examples/windows_x86_64&#39;</span>
+make<span class="o">[</span><span class="m">1</span><span class="o">]</span>:<span class="w"> </span>Leaving<span class="w"> </span>directory<span class="w"> </span><span class="s1">'/home/user/kafl/kafl/examples/windows_x86_64'</span>
 </pre></div>
 </div>
 </section>

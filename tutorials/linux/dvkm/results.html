@@ -445,14 +445,14 @@ dvkm:<span class="w"> </span><span class="o">[</span>+<span class="o">]</span><s
 by the logging facility.</p>
 <div class="literal-block-wrapper docutils container" id="id6">
 <div class="code-block-caption"><span class="caption-text">include/linux/kern_levels.h</span><a class="headerlink" href="#id6" title="Link to this code">#</a></div>
-<div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="cp">#define KERN_EMERG	KERN_SOH &quot;0&quot;	</span><span class="cm">/* system is unusable */</span>
-<span class="cp">#define KERN_ALERT	KERN_SOH &quot;1&quot;	</span><span class="cm">/* action must be taken immediately */</span>
-<span class="cp">#define KERN_CRIT	KERN_SOH &quot;2&quot;	</span><span class="cm">/* critical conditions */</span>
-<span class="cp">#define KERN_ERR	KERN_SOH &quot;3&quot;	</span><span class="cm">/* error conditions */</span>
-<span class="cp">#define KERN_WARNING	KERN_SOH &quot;4&quot;	</span><span class="cm">/* warning conditions */</span>
-<span class="cp">#define KERN_NOTICE	KERN_SOH &quot;5&quot;	</span><span class="cm">/* normal but significant condition */</span>
-<span class="cp">#define KERN_INFO	KERN_SOH &quot;6&quot;	</span><span class="cm">/* informational */</span>
-<span class="cp">#define KERN_DEBUG	KERN_SOH &quot;7&quot;	</span><span class="cm">/* debug-level messages */</span>
+<div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="cp">#define KERN_EMERG	KERN_SOH "0"	</span><span class="cm">/* system is unusable */</span>
+<span class="cp">#define KERN_ALERT	KERN_SOH "1"	</span><span class="cm">/* action must be taken immediately */</span>
+<span class="cp">#define KERN_CRIT	KERN_SOH "2"	</span><span class="cm">/* critical conditions */</span>
+<span class="cp">#define KERN_ERR	KERN_SOH "3"	</span><span class="cm">/* error conditions */</span>
+<span class="cp">#define KERN_WARNING	KERN_SOH "4"	</span><span class="cm">/* warning conditions */</span>
+<span class="cp">#define KERN_NOTICE	KERN_SOH "5"	</span><span class="cm">/* normal but significant condition */</span>
+<span class="cp">#define KERN_INFO	KERN_SOH "6"	</span><span class="cm">/* informational */</span>
+<span class="cp">#define KERN_DEBUG	KERN_SOH "7"	</span><span class="cm">/* debug-level messages */</span>
 </pre></div>
 </div>
 </div>
@@ -508,8 +508,8 @@ by the logging facility.</p>
 <span class="w">        </span>-initrd<span class="w"> </span>/home/mtarral/kafl/kafl/examples/linux-user/scripts/kafl_initrd.cpio.gz
 <span class="w">        </span>-append<span class="w"> </span><span class="nv">root</span><span class="o">=</span>/dev/vda1<span class="w"> </span>rw<span class="w"> </span>nokaslr<span class="w"> </span><span class="nv">oops</span><span class="o">=</span>panic<span class="w"> </span>nopti<span class="w"> </span><span class="nv">mitigations</span><span class="o">=</span>off<span class="w"> </span><span class="nv">console</span><span class="o">=</span>ttyS0<span class="w"> </span><span class="nv">earlyprintk</span><span class="o">=</span>serial,ttyS0<span class="w"> </span>ignore_loglevel
 <span class="w">        </span>-fast_vm_reload<span class="w"> </span><span class="nv">path</span><span class="o">=</span>/dev/shm/kafl_mtarral/snapshot/,load<span class="o">=</span>on
-qemu-system-x86_64:<span class="w"> </span>warning:<span class="w"> </span>host<span class="w"> </span>doesn<span class="s1">&#39;t support requested feature: CPUID.07H:EBX.hle [bit 4]</span>
-<span class="s1">qemu-system-x86_64: warning: host doesn&#39;</span>t<span class="w"> </span>support<span class="w"> </span>requested<span class="w"> </span>feature:<span class="w"> </span>CPUID.07H:EBX.rtm<span class="w"> </span><span class="o">[</span>bit<span class="w"> </span><span class="m">11</span><span class="o">]</span>
+qemu-system-x86_64:<span class="w"> </span>warning:<span class="w"> </span>host<span class="w"> </span>doesn<span class="s1">'t support requested feature: CPUID.07H:EBX.hle [bit 4]</span>
+<span class="s1">qemu-system-x86_64: warning: host doesn'</span>t<span class="w"> </span>support<span class="w"> </span>requested<span class="w"> </span>feature:<span class="w"> </span>CPUID.07H:EBX.rtm<span class="w"> </span><span class="o">[</span>bit<span class="w"> </span><span class="m">11</span><span class="o">]</span>
 <span class="o">[</span>QEMU-NYX<span class="o">]</span><span class="w"> </span>Waiting<span class="w"> </span><span class="k">for</span><span class="w"> </span>snapshot<span class="w"> </span>to<span class="w"> </span>start<span class="w"> </span>fuzzing...
 <span class="m">6</span>****Triggering<span class="w"> </span>Integer<span class="w"> </span>Overflow****
 6dvkm:<span class="w"> </span><span class="o">[</span>+<span class="o">]</span><span class="w"> </span>datasize:<span class="w"> </span><span class="m">1444607</span>
@@ -667,8 +667,8 @@ And kAFL confirmed that it received a <code class="docutils literal notranslate"
 <span class="w">        </span>-initrd<span class="w"> </span>/home/mtarral/kafl/kafl/examples/linux-user/scripts/kafl_initrd.cpio.gz
 <span class="w">        </span>-append<span class="w"> </span><span class="nv">root</span><span class="o">=</span>/dev/vda1<span class="w"> </span>rw<span class="w"> </span>nokaslr<span class="w"> </span><span class="nv">oops</span><span class="o">=</span>panic<span class="w"> </span>nopti<span class="w"> </span><span class="nv">mitigations</span><span class="o">=</span>off<span class="w"> </span><span class="nv">console</span><span class="o">=</span>ttyS0<span class="w"> </span><span class="nv">earlyprintk</span><span class="o">=</span>serial,ttyS0<span class="w"> </span>ignore_loglevel
 <span class="w">        </span>-fast_vm_reload<span class="w"> </span><span class="nv">path</span><span class="o">=</span>/dev/shm/kafl_mtarral/snapshot/,load<span class="o">=</span>on
-qemu-system-x86_64:<span class="w"> </span>warning:<span class="w"> </span>host<span class="w"> </span>doesn<span class="s1">&#39;t support requested feature: CPUID.07H:EBX.hle [bit 4]</span>
-<span class="s1">qemu-system-x86_64: warning: host doesn&#39;</span>t<span class="w"> </span>support<span class="w"> </span>requested<span class="w"> </span>feature:<span class="w"> </span>CPUID.07H:EBX.rtm<span class="w"> </span><span class="o">[</span>bit<span class="w"> </span><span class="m">11</span><span class="o">]</span>
+qemu-system-x86_64:<span class="w"> </span>warning:<span class="w"> </span>host<span class="w"> </span>doesn<span class="s1">'t support requested feature: CPUID.07H:EBX.hle [bit 4]</span>
+<span class="s1">qemu-system-x86_64: warning: host doesn'</span>t<span class="w"> </span>support<span class="w"> </span>requested<span class="w"> </span>feature:<span class="w"> </span>CPUID.07H:EBX.rtm<span class="w"> </span><span class="o">[</span>bit<span class="w"> </span><span class="m">11</span><span class="o">]</span>
 <span class="o">[</span>QEMU-NYX<span class="o">]</span><span class="w"> </span>Waiting<span class="w"> </span><span class="k">for</span><span class="w"> </span>snapshot<span class="w"> </span>to<span class="w"> </span>start<span class="w"> </span>fuzzing...
 </pre></div>
 </div>
@@ -697,8 +697,8 @@ qemu-system-x86_64:<span class="w"> </span>warning:<span class="w"> </span>host<
 <div class="literal-block-wrapper docutils container" id="id8">
 <div class="code-block-caption"><span class="caption-text">GDB client command line</span><a class="headerlink" href="#id8" title="Link to this code">#</a></div>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">(</span>.venv<span class="o">)</span><span class="w"> </span>gdb<span class="w"> </span>-q<span class="w"> </span>vmlinux<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>-ex<span class="w"> </span><span class="s1">&#39;target remote :1234&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>-ex<span class="w"> </span><span class="s1">&#39;lx-symbols ../dvkm/Damn_Vulnerable_Kernel_Module&#39;</span>
+<span class="w">    </span>-ex<span class="w"> </span><span class="s1">'target remote :1234'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-ex<span class="w"> </span><span class="s1">'lx-symbols ../dvkm/Damn_Vulnerable_Kernel_Module'</span>
 Reading<span class="w"> </span>symbols<span class="w"> </span>from<span class="w"> </span>vmlinux...
 Remote<span class="w"> </span>debugging<span class="w"> </span>using<span class="w"> </span>:1234
 0x000055561177f34d<span class="w"> </span><span class="k">in</span><span class="w"> </span>??<span class="w"> </span><span class="o">()</span>
@@ -771,7 +771,7 @@ Dump<span class="w"> </span>of<span class="w"> </span>assembler<span class="w"> 
 <span class="o">(</span>gdb<span class="o">)</span><span class="w"> </span>bt
 <span class="c1">#0  oops_enter () at kernel/panic.c:623</span>
 <span class="c1">#1  0xffffffff810812dc in oops_begin () at arch/x86/kernel/dumpstack.c:338</span>
-<span class="c1">#2  0xffffffff81081cfe in die_addr (str=str@entry=0xffff888007f27b2c &quot;general protection fault, probably for non-canonical address 0xe0000be0d732a202&quot;, regs=regs@entry=0xffff888007f27bb8, err=err@entry=0,</span>
+<span class="c1">#2  0xffffffff81081cfe in die_addr (str=str@entry=0xffff888007f27b2c "general protection fault, probably for non-canonical address 0xe0000be0d732a202", regs=regs@entry=0xffff888007f27bb8, err=err@entry=0,</span>
 <span class="w">    </span><span class="nv">gp_addr</span><span class="o">=</span>-2305829948902694398<span class="o">)</span><span class="w"> </span>at<span class="w"> </span>arch/x86/kernel/dumpstack.c:454
 <span class="c1">#3  0xffffffff83c43378 in __exc_general_protection (error_code=0, regs=0xffff888007f27bb8) at arch/x86/kernel/traps.c:784</span>
 <span class="c1">#4  exc_general_protection (regs=0xffff888007f27bb8, error_code=0) at arch/x86/kernel/traps.c:729</span>

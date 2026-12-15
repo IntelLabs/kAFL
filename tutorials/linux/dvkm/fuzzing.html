@@ -261,12 +261,12 @@
 <h2>Running <code class="docutils literal notranslate"><span class="pre">kafl</span> <span class="pre">fuzz</span></code><a class="headerlink" href="#running-kafl-fuzz" title="Link to this heading">#</a></h2>
 <p>With all configurations and dependencies set, you’re ready to commence the fuzzing campaign.</p>
 <p>You can review the <a class="reference external" href="https://github.com/IntelLabs/kafl.targets/blob/master/linux-user/dvkm/kafl.yaml"><code class="docutils literal notranslate"><span class="pre">kafl.yaml</span></code></a> config file, where the <code class="docutils literal notranslate"><span class="pre">sharedir</span></code>, <code class="docutils literal notranslate"><span class="pre">qemu_kernel</span></code>, <code class="docutils literal notranslate"><span class="pre">qemu_initrd</span></code> and <code class="docutils literal notranslate"><span class="pre">qemu_append</span></code> parameters have already been configured:</p>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># exposing host files through &quot;sharedir&quot; interface</span>
-<span class="nt">sharedir</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;@format</span><span class="nv"> </span><span class="s">{env[PWD]}/sharedir&#39;</span>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># exposing host files through "sharedir" interface</span>
+<span class="nt">sharedir</span><span class="p">:</span><span class="w"> </span><span class="s">'@format</span><span class="nv"> </span><span class="s">{env[PWD]}/sharedir'</span>
 
 <span class="c1"># additional kAFL configuration</span>
-<span class="nt">qemu_kernel</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;@format</span><span class="nv"> </span><span class="s">{env[EXAMPLES_ROOT]}/linux-user/linux_kafl_agent/arch/x86/boot/bzImage&#39;</span>
-<span class="nt">qemu_initrd</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;@format</span><span class="nv"> </span><span class="s">{env[EXAMPLES_ROOT]}/linux-user/scripts/kafl_initrd.cpio.gz&#39;</span>
+<span class="nt">qemu_kernel</span><span class="p">:</span><span class="w"> </span><span class="s">'@format</span><span class="nv"> </span><span class="s">{env[EXAMPLES_ROOT]}/linux-user/linux_kafl_agent/arch/x86/boot/bzImage'</span>
+<span class="nt">qemu_initrd</span><span class="p">:</span><span class="w"> </span><span class="s">'@format</span><span class="nv"> </span><span class="s">{env[EXAMPLES_ROOT]}/linux-user/scripts/kafl_initrd.cpio.gz'</span>
 
 <span class="c1"># use hprintf=7 for full printk verbosity</span>
 <span class="nt">qemu_append</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">root=/dev/vda1 rw nokaslr oops=panic nopti mitigations=off console=ttyS0 earlyprintk=serial,ttyS0 ignore_loglevel</span>

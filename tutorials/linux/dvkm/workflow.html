@@ -388,7 +388,7 @@
 <p>The <a class="reference external" href="https://github.com/IntelLabs/kafl.targets/tree/master/linux-user/vmcall"><code class="docutils literal notranslate"><span class="pre">📂</span> <span class="pre">vmcall</span></code></a> binary is a utility that implements most of the hypercall interface, serving as a convenient tool within the guest environment.</p>
 <div class="literal-block-wrapper docutils container" id="id4">
 <div class="code-block-caption"><span class="caption-text">Sending kAFL hprintf string</span><a class="headerlink" href="#id4" title="Link to this code">#</a></div>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Hello from vmcall&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>vmcall<span class="w"> </span>hcat
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Hello from vmcall"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>vmcall<span class="w"> </span>hcat
 </pre></div>
 </div>
 </div>
@@ -400,7 +400,7 @@
 </div>
 <div class="literal-block-wrapper docutils container" id="id6">
 <div class="code-block-caption"><span class="caption-text">Sending guest /proc/modules to the host</span><a class="headerlink" href="#id6" title="Link to this code">#</a></div>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>vmcall<span class="w"> </span>hpush<span class="w"> </span>-o<span class="w"> </span><span class="s2">&quot;modules&quot;</span><span class="w"> </span>/proc/modules
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>vmcall<span class="w"> </span>hpush<span class="w"> </span>-o<span class="w"> </span><span class="s2">"modules"</span><span class="w"> </span>/proc/modules
 </pre></div>
 </div>
 </div>

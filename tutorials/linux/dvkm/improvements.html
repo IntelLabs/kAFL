@@ -289,8 +289,8 @@
 
 <span class="gi">+#include &lt;asm/nyx_api.h&gt;</span>
 <span class="gi">+</span>
-<span class="w"> </span>#include &quot;kasan.h&quot;
-<span class="w"> </span>#include &quot;../slab.h&quot;
+<span class="w"> </span>#include "kasan.h"
+<span class="w"> </span>#include "../slab.h"
 
 <span class="gu">@@ -588,6 +590,7 @@ bool kasan_report(const void *addr, size_t size, bool is_write,</span>
 <span class="w"> </span>       print_report(&amp;info);
